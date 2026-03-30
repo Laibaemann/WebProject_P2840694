@@ -1,9 +1,13 @@
 import { sessionsView } from '../views/sessions.js';
+import { getSessions } from '../models/sessions.js';
 
 export function sessionsController(ctx) {
-    const html = sessionsView();
+    // 1. Get the data from the Model
+    const sessionsData = getSessions();
     
-    // Send the HTML back to the browser
+    // 2. Pass the data to the View
+    const html = sessionsView(sessionsData);
+    
     return new Response(html, {
         headers: { "content-type": "text/html" }
     });
